@@ -1,7 +1,3 @@
-title: Introduction
-author: Dennis Lundberg
-date: 2007-07-26
-
 <!--
 #%L
 JDepend Maven Plugin

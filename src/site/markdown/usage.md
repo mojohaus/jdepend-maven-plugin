@@ -1,7 +1,3 @@
-title: Usage
-author: Allan Ramirez <aramirez@exist.com>
-date: September 2, 2005
-
 <!--
 #%L
 JDepend Maven Plugin

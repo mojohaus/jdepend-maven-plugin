@@ -1,5 +1,3 @@
-title: Checking Package Dependency Cycles
-
 <!--
 #%L
 JDepend Maven Plugin
