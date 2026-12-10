@@ -85,7 +85,7 @@ class JDependReportParserTest {
                 assertEquals("5", stats.getConcreteClasses(), "Stats Concrete classes is not equal to expected output");
                 assertEquals("1", stats.getAbstractClasses(), "Stats Abstract Classes is not equal to expected output");
                 assertEquals("0", stats.getCa());
-                assertEquals("18", stats.getCe());
+                assertEquals("17", stats.getCe());
                 assertEquals("0.17", stats.getA());
                 assertEquals("1", stats.getI());
                 assertEquals("0.17", stats.getD());
@@ -134,7 +134,7 @@ class JDependReportParserTest {
         for (JDPackage jdpackage : packages) {
             if ("org.codehaus.mojo.jdepend".equals(jdpackage.getPackageName())) {
                 int count = jdpackage.getDependsUpon().size();
-                assertEquals(18, count);
+                assertEquals(17, count);
             }
             if ("org.codehaus.mojo.jdepend.objects".equals(jdpackage.getPackageName())) {
                 int count = jdpackage.getDependsUpon().size();

@@ -46,10 +46,6 @@
             <error>No stats available: package referenced, but not analyzed.</error>
         </Package>
 
-        <Package name="org.apache.maven.doxia.siterenderer">
-            <error>No stats available: package referenced, but not analyzed.</error>
-        </Package>
-
         <Package name="org.apache.maven.plugin">
             <error>No stats available: package referenced, but not analyzed.</error>
         </Package>
@@ -68,7 +64,7 @@
                 <ConcreteClasses>5</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>0</Ca>
-                <Ce>18</Ce>
+                <Ce>17</Ce>
                 <A>0.17</A>
                 <I>1</I>
                 <D>0.17</D>
@@ -111,7 +107,6 @@
                 <Package>jdepend.framework</Package>
                 <Package>jdepend.xmlui</Package>
                 <Package>org.apache.maven.doxia.sink</Package>
-                <Package>org.apache.maven.doxia.siterenderer</Package>
                 <Package>org.apache.maven.plugin</Package>
                 <Package>org.apache.maven.plugin.logging</Package>
                 <Package>org.apache.maven.reporting</Package>

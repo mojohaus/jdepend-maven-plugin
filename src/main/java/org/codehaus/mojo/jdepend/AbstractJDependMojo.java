@@ -34,7 +34,6 @@ import java.util.ResourceBundle;
 import jdepend.framework.PackageFilter;
 import jdepend.xmlui.JDepend;
 import org.apache.maven.doxia.sink.Sink;
-import org.apache.maven.doxia.siterenderer.Renderer;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.reporting.AbstractMavenReport;
 import org.apache.maven.reporting.MavenReportException;
@@ -218,18 +217,6 @@ public abstract class AbstractJDependMojo extends AbstractMavenReport {
 
     public void setReportFile(String reportFile) {
         this.reportFile = reportFile;
-    }
-
-    /*
-     * (non-Javadoc)
-     * @see org.apache.maven.reporting.AbstractMavenReport#getSiteRenderer()
-     */
-    public Renderer getSiteRenderer() {
-        return siteRenderer;
-    }
-
-    public void setSiteRenderer(Renderer siteRenderer) {
-        this.siteRenderer = siteRenderer;
     }
 
     public String getProjectDirectory() {
