@@ -29,7 +29,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
 
 import org.codehaus.mojo.jdepend.objects.CyclePackage;
 import org.codehaus.mojo.jdepend.objects.JDPackage;
@@ -50,7 +49,7 @@ public class JDependXMLReportParser extends DefaultHandler {
 
     protected StringBuilder buffer;
 
-    protected Stack<String> stack;
+    protected List<String> stack = new ArrayList<>();
 
     protected List<CyclePackage> cycles;
 
@@ -72,7 +71,7 @@ public class JDependXMLReportParser extends DefaultHandler {
         SAXParserFactory factory = SAXParserFactory.newInstance();
 
         /* Create an empty stack */
-        stack = new Stack<>();
+        stack = new ArrayList<>();
 
         SAXParser saxParser = factory.newSAXParser();
         saxParser.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "false");
@@ -89,7 +88,7 @@ public class JDependXMLReportParser extends DefaultHandler {
     public void startElement(String namespaceURI, String sName, String qName, Attributes attrs) {
 
         /* Push element name into stack */
-        stack.push(qName);
+        stack.add(qName);
 
         if (hasText(qName)) {
             buffer = new StringBuilder();
@@ -198,7 +197,7 @@ public class JDependXMLReportParser extends DefaultHandler {
 
         if (!stack.isEmpty()) {
             /* Remove element name in stack */
-            stack.pop();
+            stack.remove(stack.size() - 1);
         }
 
         buffer = null;
