@@ -24,6 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -170,7 +171,7 @@ public class JDependCheckMojo extends AbstractMojo implements ParserListener {
     private static int countArchiveClassFiles(File file) throws IOException {
         int count = 0;
         try (JarFile archive = new JarFile(file)) {
-            for (java.util.Enumeration<JarEntry> entries = archive.entries(); entries.hasMoreElements(); ) {
+            for (Enumeration<JarEntry> entries = archive.entries(); entries.hasMoreElements(); ) {
                 if (isAnalyzedClassFile(entries.nextElement().getName())) {
                     count++;
                 }
