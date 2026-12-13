@@ -44,6 +44,9 @@ Both extend `AbstractJDependMojo`, which runs JDepend and renders the report wit
 
   `-Dinvoker.test` filters the `setup` project too, so always list it.
 
+- The `jdepend-xml-escaping` fixture deliberately declares a package-private class in `A&B.java` so
+  javac puts an ampersand in the class file's `SourceFile` attribute.
+
 - The profile sets `parallelThreads` to 1, overriding the `invoker.parallelThreads` property. The
   `setup` project must finish before any other one starts, so do not raise it (MINVOKER-147).
 

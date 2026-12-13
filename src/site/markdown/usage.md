@@ -49,6 +49,10 @@ Generate the metrics report by executing the maven-site-plugin.
 mvn site
 ```
 
+The plugin also writes `target/jdepend-report.xml`. Generated classes are included in the analysis.
+For example, a class with `<generated>` as its source file name appears in the XML with
+`sourceFile="&lt;generated&gt;"`. An XML reader returns the original name.
+
 Since 2.3.0, packages can be excluded from the JDepend analysis by configuring package
 prefixes in `ignorePackages`. A trailing `*` is supported by
 JDepend's package filter.
