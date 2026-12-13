@@ -60,14 +60,14 @@
 
         <Package name="org.codehaus.mojo.jdepend">
             <Stats>
-                <TotalClasses>6</TotalClasses>
-                <ConcreteClasses>5</ConcreteClasses>
+                <TotalClasses>7</TotalClasses>
+                <ConcreteClasses>6</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>0</Ca>
                 <Ce>17</Ce>
-                <A>0.17</A>
+                <A>0.14</A>
                 <I>1</I>
-                <D>0.17</D>
+                <D>0.14</D>
                 <V>1</V>
             </Stats>
 
@@ -89,6 +89,9 @@
                 </Class>
                 <Class sourceFile="JDependXMLReportParser.java">
                     org.codehaus.mojo.jdepend.JDependXMLReportParser
+                </Class>
+                <Class sourceFile="JDependXMLReportWriter.java">
+                    org.codehaus.mojo.jdepend.JDependXMLReportWriter
                 </Class>
                 <Class sourceFile="ReportGenerator.java">
                     org.codehaus.mojo.jdepend.ReportGenerator

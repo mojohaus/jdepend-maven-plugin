@@ -81,14 +81,14 @@ class JDependReportParserTest {
             if ("org.codehaus.mojo.jdepend".equals(jdpackage.getPackageName())) {
                 Stats stats = jdpackage.getStats();
 
-                assertEquals("6", stats.getTotalClasses(), "Stats Total Classes is not equal to expected output");
-                assertEquals("5", stats.getConcreteClasses(), "Stats Concrete classes is not equal to expected output");
+                assertEquals("7", stats.getTotalClasses(), "Stats Total Classes is not equal to expected output");
+                assertEquals("6", stats.getConcreteClasses(), "Stats Concrete classes is not equal to expected output");
                 assertEquals("1", stats.getAbstractClasses(), "Stats Abstract Classes is not equal to expected output");
                 assertEquals("0", stats.getCa());
                 assertEquals("17", stats.getCe());
-                assertEquals("0.17", stats.getA());
+                assertEquals("0.14", stats.getA());
                 assertEquals("1", stats.getI());
-                assertEquals("0.17", stats.getD());
+                assertEquals("0.14", stats.getD());
                 assertEquals("1", stats.getV());
             }
             if ("org.codehaus.mojo.jdepend.objects".equals(jdpackage.getPackageName())) {
@@ -116,6 +116,7 @@ class JDependReportParserTest {
                 assertTrue(concretes.contains("org.codehaus.mojo.jdepend.JDependCheckMojo"));
                 assertTrue(concretes.contains("org.codehaus.mojo.jdepend.JDependMojo"));
                 assertTrue(concretes.contains("org.codehaus.mojo.jdepend.JDependXMLReportParser"));
+                assertTrue(concretes.contains("org.codehaus.mojo.jdepend.JDependXMLReportWriter"));
                 assertTrue(concretes.contains("org.codehaus.mojo.jdepend.ReportGenerator"));
             }
             if ("org.codehaus.mojo.jdepend.objects".equals(jdpackage.getPackageName())) {
