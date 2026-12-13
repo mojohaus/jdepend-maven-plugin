@@ -39,7 +39,7 @@ Both extend `AbstractJDependMojo`, which runs JDepend and renders the report wit
   separate `mvn install` is needed. Run a subset with:
 
   ```shell
-  mvn -B -P run-its verify -Dinvoker.test=setup,jdepend-01
+  mvn -B -P run-its verify -Dinvoker.test=setup,jdepend-02
   ```
 
   `-Dinvoker.test` filters the `setup` project too, so always list it. `jdepend-example` is a
