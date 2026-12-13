@@ -21,8 +21,9 @@ package org.codehaus.mojo.jdepend;
  */
 
 import java.io.File;
+import java.io.PrintWriter;
+import java.nio.file.Files;
 
-import jdepend.xmlui.JDepend;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.xmlunit.builder.DiffBuilder;
@@ -50,13 +51,11 @@ class JDependMojoTest {
         File generatedReport = new File(basedir, "target/jdepend-report.xml");
         File classDirectory = new File(basedir, "target/classes");
 
-        String[] args = new String[3];
-
-        args[0] = "-file";
-        args[1] = generatedReport.getCanonicalPath();
-        args[2] = classDirectory.getCanonicalPath();
-
-        JDepend.main(args);
+        try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(generatedReport.toPath()))) {
+            JDependXMLReportWriter jdepend = new JDependXMLReportWriter(writer);
+            jdepend.addDirectory(classDirectory.getCanonicalPath());
+            jdepend.analyze();
+        }
 
         Diff myDiff = DiffBuilder.compare(Input.fromFile(reportXML))
                 .withTest(Input.fromFile(generatedReport))

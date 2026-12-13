@@ -32,7 +32,6 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import jdepend.framework.PackageFilter;
-import jdepend.xmlui.JDepend;
 import org.apache.maven.doxia.sink.Sink;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.reporting.AbstractMavenReport;
@@ -126,7 +125,7 @@ public abstract class AbstractJDependMojo extends AbstractMavenReport {
     private void generateJDependXmlReport() throws IOException {
         try (PrintWriter writer =
                 new PrintWriter(Files.newBufferedWriter(Paths.get(getReportFile()), StandardCharsets.UTF_8))) {
-            JDepend jdepend = new JDepend(writer);
+            JDependXMLReportWriter jdepend = new JDependXMLReportWriter(writer);
             jdepend.setFilter(createPackageFilter());
             jdepend.addDirectory(getClassDirectory());
             jdepend.analyze();
