@@ -253,14 +253,7 @@
                     <!-- plexus-utils:1.1: seemed to be missing by the download of the above maven-compiler-plugin:3.1 ? Check this. -->
                     <extraArtifact>org.codehaus.plexus:plexus-utils:1.1:jar</extraArtifact>
 
-                    <!-- jdepend-example should be made different to have only a single list of extraArtifact -->
                     <extraArtifact>commons-io:commons-io:2.7:jar</extraArtifact>
-                    <extraArtifact>org.apache.maven.plugins:maven-checkstyle-plugin:2.11:maven-plugin</extraArtifact>
-                    <extraArtifact>org.apache.maven.plugins:maven-javadoc-plugin:2.9.1:maven-plugin</extraArtifact>
-                    <extraArtifact>org.apache.maven.plugins:maven-jxr-plugin:2.4:maven-plugin</extraArtifact>
-                    <extraArtifact>org.apache.maven.plugins:maven-pmd-plugin:3.0.1:maven-plugin</extraArtifact>
-                    <extraArtifact>org.codehaus.mojo:taglist-maven-plugin:2.4:maven-plugin</extraArtifact>
-                    <extraArtifact>org.codehaus.plexus:plexus-component-javadoc:1.5.5:jar</extraArtifact>
                   </extraArtifacts>
                 </configuration>
               </execution>

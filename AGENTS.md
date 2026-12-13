@@ -42,8 +42,7 @@ Both extend `AbstractJDependMojo`, which runs JDepend and renders the report wit
   mvn -B -P run-its verify -Dinvoker.test=setup,jdepend-02
   ```
 
-  `-Dinvoker.test` filters the `setup` project too, so always list it. `jdepend-example` is a
-  fixture copy of the plugin sources and has no `verify.groovy`; it only has to build.
+  `-Dinvoker.test` filters the `setup` project too, so always list it.
 
 - The profile sets `parallelThreads` to 1, overriding the `invoker.parallelThreads` property. The
   `setup` project must finish before any other one starts, so do not raise it (MINVOKER-147).
