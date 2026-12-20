@@ -144,7 +144,6 @@
         <configuration>
           <licenseName>asf-2.0</licenseName>
           <licenseResolver>${project.baseUri}/src/license</licenseResolver>
-          <verbose>false</verbose>
           <addSvnKeyWords>false</addSvnKeyWords>
           <roots>
             <root>src/main/java</root>
