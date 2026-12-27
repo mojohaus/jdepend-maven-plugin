@@ -1,8 +1,5 @@
 # Agent guide for jdepend-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 This is a single-module Maven plugin and report. The goals are `generate` (`JDependMojo`, which
@@ -22,10 +19,11 @@ Both extend `AbstractJDependMojo`, which runs JDepend and renders the report wit
   the `asf-2.0` header in `src/license`.
 - The plugin compiles against the Maven 3.9.x release in `mavenVersion` and declares a literal
   Maven 3.9.0 as its `<prerequisites>`. Raising `mavenVersion` must not raise the prerequisite.
-- Fields of the mojo classes are plugin parameters; renaming one changes the plugin's
-  configuration API.
+- Preserve mojo parameter names. They are configuration API.
 
 ## Unit tests
+
+For report changes, verify a known package and its expected metric in the rendered report.
 
 - Unit tests use JUnit 5, under `src/test/java`. `JDependMojoTest` runs JDepend on `target/classes` and
   compares its XML with `src/test/resources/jdepend-report.xml` using XMLUnit; `basedir` comes from the
@@ -74,8 +72,7 @@ Both extend `AbstractJDependMojo`, which runs JDepend and renders the report wit
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal or parameter, or a changed default: the mojo Javadoc, which becomes the goal page, and
   the goal list in `src/site/markdown/index.md`.
@@ -87,14 +84,12 @@ same pull request. A refactor with no visible effect needs none.
 - A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published page;
   its URL is linked from elsewhere. `src/site/resources/examples/jdepend-report.html` is the sample
   report; regenerate it when the report layout changes.
-- The Maven or Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Keep requirements, build and release steps in `README.md`.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
 
 ## Pull requests
 
-- Squash and rebase merges are enabled; merge commits are not. Release Drafter, through the shared
-  release-drafter workflow, builds the release notes from pull request titles and labels, so the title should
-  describe the change for a user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
