@@ -95,12 +95,8 @@ public abstract class AbstractJDependMojo extends AbstractMavenReport {
 
         try {
             File outputDirFile = new File(outputDirectory);
-
-            if (!outputDirFile.exists()) {
-                boolean success = outputDirFile.mkdirs();
-                if (!success) {
-                    throw new MavenReportException("Could not create directory " + outputDirectory);
-                }
+            if (!outputDirFile.mkdirs() && !outputDirFile.isDirectory()) {
+                throw new MavenReportException("Could not create directory " + outputDirectory);
             }
 
             generateJDependXmlReport();
